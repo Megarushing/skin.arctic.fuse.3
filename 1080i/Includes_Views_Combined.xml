@@ -50,6 +50,7 @@
 
     <include name="View_Combined_OnUnload">
         <!-- Clear the current library window's saved selections before it closes. -->
+        <onunload>CancelAlarm(MegaRowFocus,true)</onunload>
         <onunload>ClearProperty(Mega.RowFocus)</onunload>
         <onunload>ClearProperty(ViewCombined.520.Path)</onunload>
         <onunload>ClearProperty(ViewCombined.520.Directory)</onunload>
@@ -181,6 +182,7 @@
                         <onclick condition="Container(53$PARAM[id]).ListItem.IsFolder">SetFocus(50)</onclick>
                         <onclick condition="!Container(53$PARAM[id]).ListItem.IsFolder">PlayMedia($ESCINFO[Container(53$PARAM[id]).ListItem.FileNameAndPath])</onclick>
                         <content sortby="$VAR[View_Combined_SortBy]" target="$VAR[Path_CollectionNode_Target]">$VAR[View_53$PARAM[id]_Content]</content>
+                        <onfocus>CancelAlarm(MegaRowFocus,true)</onfocus>
                         <onfocus>SetProperty(TMDbHelper.WidgetContainer,53$PARAM[id])</onfocus>
                         <onfocus>ClearProperty(Background.ShowOverlay,Home)</onfocus>
                         <onfocus>ClearProperty(InfoPanel.FullSwitch,Home)</onfocus>
@@ -201,8 +203,12 @@
 
     <include name="View_Combined_List_Horz_Selector_Movement">
         <!-- mega: opening a show focuses the episode row (Kodi Mega preselects the first unwatched episode there), once per folder; Up still reaches the season tabs -->
+        <!-- the row is often still empty (cannot take focus) when the tabs first get it: retry every second until the row's onfocus cancels the alarm -->
         <onfocus condition="Container.Content(seasons) + !String.IsEqual(Window.Property(Mega.RowFocus),Container.FolderPath)">SetFocus(53$PARAM[id])</onfocus>
+        <onfocus condition="Container.Content(seasons) + !String.IsEqual(Window.Property(Mega.RowFocus),Container.FolderPath) + !Control.HasFocus(53$PARAM[id])">AlarmClock(MegaRowFocus,SetFocus(53$PARAM[id]),00:01,silent,loop)</onfocus>
         <onfocus condition="Container.Content(seasons)">SetProperty(Mega.RowFocus,$ESCINFO[Container.FolderPath])</onfocus>
+        <onleft>CancelAlarm(MegaRowFocus,true)</onleft>
+        <onright>CancelAlarm(MegaRowFocus,true)</onright>
         <include content="Action_View_Movement_OnUp">
             <param name="id">52$PARAM[id]</param>
         </include>
