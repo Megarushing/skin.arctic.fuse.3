@@ -50,6 +50,7 @@
 
     <include name="View_Combined_OnUnload">
         <!-- Clear the current library window's saved selections before it closes. -->
+        <onunload>ClearProperty(Mega.RowFocus)</onunload>
         <onunload>ClearProperty(ViewCombined.520.Path)</onunload>
         <onunload>ClearProperty(ViewCombined.520.Directory)</onunload>
         <onunload>ClearProperty(ViewCombined.521.Path)</onunload>
@@ -199,6 +200,9 @@
     </include>
 
     <include name="View_Combined_List_Horz_Selector_Movement">
+        <!-- mega: opening a show focuses the episode row (Kodi Mega preselects the first unwatched episode there), once per folder; Up still reaches the season tabs -->
+        <onfocus condition="Container.Content(seasons) + !String.IsEqual(Window.Property(Mega.RowFocus),Container.FolderPath)">SetFocus(53$PARAM[id])</onfocus>
+        <onfocus condition="Container.Content(seasons)">SetProperty(Mega.RowFocus,$ESCINFO[Container.FolderPath])</onfocus>
         <include content="Action_View_Movement_OnUp">
             <param name="id">52$PARAM[id]</param>
         </include>
