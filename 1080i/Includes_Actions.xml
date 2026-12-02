@@ -94,6 +94,8 @@
     <variable name="Action_OSD_SkipNext">
         <value condition="!String.IsEmpty(Player.Chapter) + !String.IsEqual(Player.Chapter,00) + !String.IsEmpty(Player.ChapterCount) + !String.IsEqual(Player.ChapterCount,00) + !String.IsEqual(Player.Chapter,Player.ChapterCount)">ChapterOrBigStepForward</value>
         <value condition="Integer.IsLess(VideoPlayer.PlaylistPosition,VideoPlayer.PlaylistLength)">SkipNext</value>
+        <!-- mega: near the end the next-episode card takes ~4-5 s to load; a press before that fell through to ChapterOrBigStepForward, skipped past the end and just stopped playback -->
+        <value condition="VideoPlayer.Content(episodes) + Integer.IsLess(Player.TimeRemaining(mins),10) + [Container(450).IsUpdating | String.IsEmpty(Container(450).ListItem.FileNameAndPath)]">Notification(Next episode,Still loading - press again in a few seconds,3000)</value>
         <value condition="!String.IsEmpty(Container(450).ListItem.FileNameAndPath) + Integer.IsLess(Player.TimeRemaining(mins),10)">RunScript(script.skinvariables,run_executebuiltin=special://skin/shortcuts/builtins/skinvariables-playnext.json,use_rules)</value>
         <value>ChapterOrBigStepForward</value>
     </variable>
