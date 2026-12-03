@@ -365,6 +365,14 @@
         <value condition="!String.IsEmpty(Player.Art(tvshow.poster))">$INFO[Player.Art(tvshow.poster)]</value>
     </variable>
 
+    <!-- Seek bar clearlogo (DialogSeekBar.xml). Upstream removed this variable in 3.5.x; our seek bar logo still uses it. -->
+    <variable name="Image_OSD_Clearlogo">
+        <value condition="!String.IsEmpty(Window(Home).Property(TMDbHelper.Player.CropImage))">$INFO[Window(Home).Property(TMDbHelper.Player.CropImage)]</value>
+        <value condition="!String.IsEmpty(Player.Art(clearlogo))">$INFO[Player.Art(clearlogo)]</value>
+        <value condition="!String.IsEmpty(Player.Art(tvshow.clearlogo))">$INFO[Player.Art(tvshow.clearlogo)]</value>
+        <value condition="!String.IsEmpty(Player.Art(artist.clearlogo))">$INFO[Player.Art(artist.clearlogo)]</value>
+    </variable>
+
     <variable name="Image_OSD_7000_Poster">
         <value condition="!String.IsEmpty(Container(7000).ListItem.Art(poster))">$INFO[Container(7000).ListItem.Art(poster)]</value>
         <value condition="!String.IsEmpty(Container(7000).ListItem.Art(tvshow.poster))">$INFO[Container(7000).ListItem.Art(tvshow.poster)]</value>
