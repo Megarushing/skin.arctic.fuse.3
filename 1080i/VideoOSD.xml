@@ -6,6 +6,12 @@
     <animation effect="fade" end="0" start="100" time="300">WindowClose</animation>
     <onload>SetProperty(UID,$ESCINFO[Player.Title]$INFO[Player.Time(ss)],1146)</onload>
     <onload>SetProperty(UID,$ESCINFO[Player.Title]$INFO[Player.Time(ss)],1147)</onload>
+    <onunload>Dialog.Close(1143)</onunload>
+    <onunload>Dialog.Close(1145)</onunload>
+    <onunload>Dialog.Close(1146)</onunload>
+    <onunload>Dialog.Close(1147)</onunload>
+    <onunload>Dialog.Close(1148)</onunload>
+    <onunload>Dialog.Close(1149)</onunload>
     <controls>
 
         <control type="group">
@@ -190,20 +196,14 @@
                     <left>-56</left>
                     <right>-56</right>
                     <control type="progress">
-                        <texturebg colordiffuse="00ffffff">progress/slider_bg.png</texturebg>
-                        <righttexture colordiffuse="panel_fg_100">progress/slider_nib.png</righttexture>
-                        <lefttexture />
-                        <midtexture />
+                        <include>OSD_Progress_SeekNib_Textures</include>
                         <info>Player.Progress</info>
                         <visible>Control.HasFocus(8200) | [Control.HasFocus(8202) + !Player.Seeking]</visible>
                         <visible>!$EXP[Exp_OSD_SliderVisible]</visible>
                         <visible>!Pvr.IsPlayingTv</visible>
                     </control>
                     <control type="progress">
-                        <texturebg colordiffuse="00ffffff">progress/slider_bg.png</texturebg>
-                        <righttexture colordiffuse="panel_fg_100">progress/slider_nib.png</righttexture>
-                        <lefttexture />
-                        <midtexture />
+                        <include>OSD_Progress_SeekNib_Textures</include>
                         <info>PVR.EpgEventProgress</info>
                         <visible>Control.HasFocus(8200)</visible>
                         <visible>!$EXP[Exp_OSD_SliderVisible]</visible>
